@@ -8,6 +8,8 @@ document.documentElement.lang = 'fr';
 
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
+  // Une page « Docs » générée pour chaque composant (props, stories, description).
+  tags: ['autodocs'],
   parameters: {
     controls: {
       matchers: {

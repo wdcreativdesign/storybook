@@ -18,6 +18,8 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 /**
  * Champ de saisie du design system.
  *
+ * [Maquette Figma](https://www.figma.com/design/4weyQfRzmBvmup0AwFbRRT/Test-DS-x-SB-x-GH?node-id=6-31)
+ *
  * Accessibilité (RGAA 4.1.2) :
  * - `<label for>` visible et accolé au champ (11.1, 11.2, 11.4) ; un placeholder ne le remplace jamais ;
  * - aide et erreur reliées par `aria-describedby`, lues par le lecteur d'écran à l'arrivée sur le champ ;

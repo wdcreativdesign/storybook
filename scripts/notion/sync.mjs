@@ -43,6 +43,7 @@ const criteresDe = (p) => {
   const saisis = plain(p['Critères RGAA']).match(/\d+\.\d+/g);
   return saisis ?? criteresPour([plain(p.Nom), p.Type?.select?.name, plain(p.Description)].join(' '));
 };
+const figmaUrl = (s) => (s ?? '').match(/https:\/\/(?:www\.)?figma\.com\/[^\s)>\]]+/)?.[0];
 const options = (names) => ({ options: names.map((name) => ({ name })) });
 
 // Accepte un id de page (32 caractères hexadécimaux) ou le titre exact de la page.
@@ -64,7 +65,11 @@ async function getDatabaseId() {
   const db = found.results.find(
     (d) => plain({ title: d.title }) === DB_TITLE && d.parent?.page_id?.replace(/-/g, '') === parent,
   );
-  if (db) return db.id;
+  if (db) {
+    // Ajoute les colonnes apparues après la création de la base (sans effet si elles existent).
+    await notion(`/databases/${db.id}`, 'PATCH', { properties: { 'Lien Figma': { url: {} } } });
+    return db.id;
+  }
   const created = await notion('/databases', 'POST', {
     parent: { type: 'page_id', page_id: parent },
     title: text(DB_TITLE),
@@ -77,6 +82,7 @@ async function getDatabaseId() {
       'Critères RGAA': { rich_text: {} },
       Demandeur: { rich_text: {} },
       Issue: { number: { format: 'number' } },
+      'Lien Figma': { url: {} },
       'Lien GitHub': { url: {} },
       'Pull request': { url: {} },
     },
@@ -106,6 +112,7 @@ async function githubToNotion(dbId) {
       'Lien GitHub': { url: issue.html_url },
       Issue: { number: issue.number },
       ...(statut && { Statut: { select: { name: statut } } }),
+      ...(figmaUrl(issue.body) && { 'Lien Figma': { url: figmaUrl(issue.body) } }),
     };
     const page = await findPageByIssue(dbId, issue.number);
     if (page) {
@@ -152,6 +159,7 @@ async function notionToGithub(dbId) {
       plain(p.Description) || '_Pas de description._',
       '',
       `**Type :** ${p.Type?.select?.name ?? 'non précisé'}`,
+      `**Figma :** ${p['Lien Figma']?.url ?? '_à ajouter dans la fiche Notion ou en commentaire_'}`,
       `**Demandeur :** ${plain(p.Demandeur) || 'non précisé'}`,
       '',
       '## Critères RGAA 4.1.2 à vérifier',
