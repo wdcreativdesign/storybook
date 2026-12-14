@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "docs": {
+    "bienvenue--docs": {
+      "id": "bienvenue--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/bienvenue--docs.json#/components/bienvenue--docs/docs/bienvenue--docs"
+      },
+      "title": "Bienvenue",
+      "summary": "# Design system « Test DS » Ce Storybook documente les composants du design system, conçus..."
+    }
+  }
+}
