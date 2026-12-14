@@ -1,0 +1,48 @@
+name: Synchro Notion
+
+on:
+  issues:
+    types: [opened, edited, closed, reopened, assigned]
+  pull_request:
+    types: [opened, edited, ready_for_review, converted_to_draft, closed]
+  schedule:
+    - cron: '*/10 * * * *' # Notion -> GitHub toutes les 10 min (GitHub peut décaler)
+  workflow_dispatch: # bouton « Run workflow » pour synchroniser tout de suite
+
+permissions:
+  issues: write
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: notion-sync
+  cancel-in-progress: false
+
+jobs:
+  github-vers-notion:
+    if: github.event_name == 'issues' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/notion/sync.mjs github-to-notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PARENT_PAGE: ${{ vars.NOTION_PARENT_PAGE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  notion-vers-github:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/notion/sync.mjs notion-to-github
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PARENT_PAGE: ${{ vars.NOTION_PARENT_PAGE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

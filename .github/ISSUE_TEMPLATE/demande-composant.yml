@@ -1,0 +1,28 @@
+name: Demande de composant
+description: Proposer un nouveau composant ou une évolution du design system
+title: "[Composant] "
+body:
+  - type: input
+    id: figma
+    attributes:
+      label: Lien Figma
+      description: Lien vers le composant dans Figma (clic droit > Copier le lien).
+    validations:
+      required: true
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Besoin
+      description: À quoi sert le composant, dans quels écrans.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rgaa
+    attributes:
+      label: États prévus dans la maquette (RGAA)
+      options:
+        - label: Focus visible (10.7)
+        - label: Erreur, si c'est un champ (11.10), pas seulement en couleur (3.1)
+        - label: Désactivé
+        - label: Contrastes vérifiés (3.2 texte 4,5:1, 3.3 composant 3:1)
+        - label: Affichage à 320 px de large (10.11)

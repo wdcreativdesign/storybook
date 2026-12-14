@@ -1,0 +1,22 @@
+name: Bug
+description: Signaler un défaut, dont une non-conformité RGAA
+title: "[Bug] "
+body:
+  - type: input
+    id: composant
+    attributes:
+      label: Composant et story concernés
+    validations:
+      required: true
+  - type: textarea
+    id: constat
+    attributes:
+      label: Constat
+      description: Ce qui se passe, et le critère RGAA s'il y en a un (ex. « 10.7 – focus invisible »).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduire
+    attributes:
+      label: Pour reproduire
+      description: Navigateur, technologie d'assistance (VoiceOver, NVDA…), étapes.
