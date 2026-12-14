@@ -1,0 +1,104 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "path": "./src/components/Button/Button.stories.tsx",
+      "name": "Button",
+      "description": "Bouton d'action du design system.\n\nAccessibilité (RGAA 4.1.2) :\n- élément `<button>` natif : rôle, clavier (Entrée, Espace) et focus sans code en plus (7.1, 7.3) ;\n- `type=\"button\"` par défaut, pour ne pas soumettre un formulaire par accident ;\n- focus visible : contour 3 px de 17,7:1 de contraste (10.7, 3.3) ;\n- si vous ajoutez un `aria-label`, il doit contenir le libellé visible (11.9).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "src/components/Button/Button.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                }
+              ]
+            },
+            "description": "Style visuel, comme la propriété « Variant » du composant Figma.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Libellé visible. Il doit décrire l'action (RGAA 11.9).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/Button/Button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "Style visuel, comme la propriété « Variant » du composant Figma.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Libellé visible. Il doit décrire l'action (RGAA 11.9).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}
