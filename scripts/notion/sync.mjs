@@ -5,7 +5,8 @@
 //
 // Variables d'environnement :
 //   NOTION_TOKEN           secret de l'intégration Notion
-//   NOTION_PARENT_PAGE_ID  page Notion partagée avec l'intégration ; la base y est créée si besoin
+//   NOTION_PARENT_PAGE     page Notion partagée avec la connexion (son id ou son titre exact) ;
+//                          la base y est créée si besoin
 //   GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH  (fournis par Actions)
 
 import { readFileSync } from 'node:fs';
@@ -14,9 +15,9 @@ const DB_TITLE = 'Tickets Design System';
 const STATUTS = ['Nouvelle demande', 'À faire', 'En cours', 'En revue', 'Terminé', 'Abandonné'];
 const TYPES = ['Composant', 'Bug', 'Amélioration', 'Documentation'];
 
-const { NOTION_TOKEN, NOTION_PARENT_PAGE_ID, GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
-if (!NOTION_TOKEN || !NOTION_PARENT_PAGE_ID) {
-  console.log('NOTION_TOKEN ou NOTION_PARENT_PAGE_ID absent : synchro Notion ignorée.');
+const { NOTION_TOKEN, NOTION_PARENT_PAGE, GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
+if (!NOTION_TOKEN || !NOTION_PARENT_PAGE) {
+  console.log('NOTION_TOKEN ou NOTION_PARENT_PAGE absent : synchro Notion ignorée.');
   process.exit(0);
 }
 
@@ -38,16 +39,28 @@ const text = (s) => [{ type: 'text', text: { content: String(s ?? '').slice(0, 2
 const plain = (prop) => (prop?.rich_text ?? prop?.title ?? []).map((t) => t.plain_text).join('');
 const options = (names) => ({ options: names.map((name) => ({ name })) });
 
+// Accepte un id de page (32 caractères hexadécimaux) ou le titre exact de la page.
+async function getParentPageId() {
+  const id = NOTION_PARENT_PAGE.replace(/-/g, '').match(/[0-9a-f]{32}$/i);
+  if (id) return id[0];
+  const found = await notion('/search', 'POST', { query: NOTION_PARENT_PAGE, filter: { property: 'object', value: 'page' } });
+  const page = found.results.find(
+    (p) => Object.values(p.properties).find((x) => x.type === 'title')?.title.map((t) => t.plain_text).join('') === NOTION_PARENT_PAGE,
+  );
+  if (!page) throw new Error(`Page « ${NOTION_PARENT_PAGE} » introuvable : est-elle partagée avec la connexion ?`);
+  return page.id.replace(/-/g, '');
+}
+
 // Trouve la base « Tickets Design System » sous la page parente, ou la crée.
 async function getDatabaseId() {
-  const parent = NOTION_PARENT_PAGE_ID.replace(/-/g, '');
+  const parent = await getParentPageId();
   const found = await notion('/search', 'POST', { query: DB_TITLE, filter: { property: 'object', value: 'database' } });
   const db = found.results.find(
     (d) => plain({ title: d.title }) === DB_TITLE && d.parent?.page_id?.replace(/-/g, '') === parent,
   );
   if (db) return db.id;
   const created = await notion('/databases', 'POST', {
-    parent: { type: 'page_id', page_id: NOTION_PARENT_PAGE_ID },
+    parent: { type: 'page_id', page_id: parent },
     title: text(DB_TITLE),
     is_inline: true,
     properties: {

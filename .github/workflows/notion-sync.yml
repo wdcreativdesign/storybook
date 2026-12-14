@@ -30,7 +30,7 @@ jobs:
       - run: node scripts/notion/sync.mjs github-to-notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_PARENT_PAGE_ID: ${{ vars.NOTION_PARENT_PAGE_ID }}
+          NOTION_PARENT_PAGE: ${{ vars.NOTION_PARENT_PAGE }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   notion-vers-github:
@@ -44,5 +44,5 @@ jobs:
       - run: node scripts/notion/sync.mjs notion-to-github
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_PARENT_PAGE_ID: ${{ vars.NOTION_PARENT_PAGE_ID }}
+          NOTION_PARENT_PAGE: ${{ vars.NOTION_PARENT_PAGE }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

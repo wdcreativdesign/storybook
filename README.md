@@ -31,5 +31,5 @@ Configuration (une fois) :
 1. Notion : créer une intégration interne sur notion.so/profile/integrations, copier son jeton.
 2. Notion : sur la page qui accueillera la base, menu `•••` > **Connexions** > ajouter l'intégration.
 3. GitHub : `gh secret set NOTION_TOKEN` (colle le jeton quand on te le demande).
-4. GitHub : `gh variable set NOTION_PARENT_PAGE_ID --body <id de la page>`.
+4. GitHub : `gh variable set NOTION_PARENT_PAGE --body "Design System"` (titre exact ou id de la page).
 La base « Tickets Design System » se crée toute seule au premier passage.
