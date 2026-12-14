@@ -32,6 +32,10 @@
   --color-action-disabled: var(--gray-300);
   --color-border-default: var(--gray-500);
   --color-border-action: var(--blue-700);
+  --color-border-error: var(--red-700);
+  --color-border-disabled: var(--gray-300);
+  --color-bg-disabled: var(--gray-50);
+  --color-bg-error-icon: var(--red-700);
   --color-focus: var(--gray-900);
 
   /* Espacements */
