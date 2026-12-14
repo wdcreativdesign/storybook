@@ -4,7 +4,7 @@
       "id": "components-input",
       "path": "./src/components/Input/Input.stories.tsx",
       "name": "Input",
-      "description": "Champ de saisie du design system.\n\nAccessibilité (RGAA 4.1.2) :\n- `<label for>` visible et accolé au champ (11.1, 11.2, 11.4) ; un placeholder ne le remplace jamais ;\n- aide et erreur reliées par `aria-describedby`, lues par le lecteur d'écran à l'arrivée sur le champ ;\n- erreur signalée par `aria-invalid`, par le préfixe « Erreur : » et une icône, pas seulement par le rouge (3.1, 11.10) ;\n- « (obligatoire) » écrit dans l'étiquette quand `required` (11.10) ;\n- passez `autoComplete` selon la finalité du champ, ex. `name`, `email` (11.13).",
+      "description": "Champ de saisie du design system.\n\n[Maquette Figma](https://www.figma.com/design/4weyQfRzmBvmup0AwFbRRT/Test-DS-x-SB-x-GH?node-id=6-31)\n\nAccessibilité (RGAA 4.1.2) :\n- `<label for>` visible et accolé au champ (11.1, 11.2, 11.4) ; un placeholder ne le remplace jamais ;\n- aide et erreur reliées par `aria-describedby`, lues par le lecteur d'écran à l'arrivée sur le champ ;\n- erreur signalée par `aria-invalid`, par le préfixe « Erreur : » et une icône, pas seulement par le rouge (3.1, 11.10) ;\n- « (obligatoire) » écrit dans l'étiquette quand `required` (11.10) ;\n- passez `autoComplete` selon la finalité du champ, ex. `name`, `email` (11.13).",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "Input",
