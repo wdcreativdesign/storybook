@@ -1,0 +1,148 @@
+{
+  "components": {
+    "components-input": {
+      "id": "components-input",
+      "path": "./src/components/Input/Input.stories.tsx",
+      "name": "Input",
+      "description": "Champ de saisie du design system.\n\n[Maquette Figma](https://www.figma.com/design/4weyQfRzmBvmup0AwFbRRT/Test-DS-x-SB-x-GH?node-id=6-31)\n\nAccessibilité (RGAA 4.1.2) :\n- `<label for>` visible et accolé au champ (11.1, 11.2, 11.4) ; un placeholder ne le remplace jamais ;\n- aide et erreur reliées par `aria-describedby`, lues par le lecteur d'écran à l'arrivée sur le champ ;\n- erreur signalée par `aria-invalid`, par le préfixe « Erreur : » et une icône, pas seulement par le rouge (3.1, 11.10) ;\n- « (obligatoire) » écrit dans l'étiquette quand `required` (11.10) ;\n- passez `autoComplete` selon la finalité du champ, ex. `name`, `email` (11.13).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Input",
+        "exportName": "Input",
+        "filePath": "src/components/Input/Input.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Étiquette visible, toujours affichée au-dessus du champ (RGAA 11.1, 11.4).",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/Input/Input.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Aide ou format attendu, lié au champ par `aria-describedby` (RGAA 11.10).",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/Input/Input.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Message d'erreur. Il doit dire comment corriger, par exemple\n« Saisissez votre nom complet, par exemple Marie Dupont » (RGAA 11.11).",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/Input/Input.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifiant du champ ; généré automatiquement si absent.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/Input/Input.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Étiquette visible, toujours affichée au-dessus du champ (RGAA 11.1, 11.4).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Aide ou format attendu, lié au champ par `aria-describedby` (RGAA 11.10).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Message d'erreur. Il doit dire comment corriger, par exemple\n« Saisissez votre nom complet, par exemple Marie Dupont » (RGAA 11.11).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Identifiant du champ ; généré automatiquement si absent.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
