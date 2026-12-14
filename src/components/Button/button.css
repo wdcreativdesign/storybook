@@ -1,0 +1,52 @@
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  min-height: 44px; /* cible tactile confortable (WCAG 2.2 2.5.8 largement couvert) */
+  padding: 0 var(--spacing-md);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-base);
+  font-size: 1rem; /* en rem : suit le zoom texte (RGAA 10.4) */
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ds-button--primary {
+  background: var(--color-action-primary);
+  color: var(--color-text-on-action);
+}
+.ds-button--primary:hover:not(:disabled) {
+  background: var(--color-action-primary-hover);
+}
+
+.ds-button--secondary {
+  background: var(--color-bg-default);
+  color: var(--color-text-action);
+  border-color: var(--color-border-action);
+}
+.ds-button--secondary:hover:not(:disabled) {
+  background: var(--color-action-secondary-hover);
+}
+
+/* RGAA 10.7 : focus toujours visible au clavier */
+.ds-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.ds-button:disabled {
+  background: var(--color-action-disabled);
+  color: var(--color-text-disabled);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* Mode contraste élevé de Windows : garder un contour visible */
+@media (forced-colors: active) {
+  .ds-button {
+    border-color: ButtonText;
+  }
+}
