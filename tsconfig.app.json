@@ -22,5 +22,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  // Gabarits Code Connect : exécutés par Figma, pas par notre build.
+  "exclude": ["src/**/*.figma.ts"]
 }
