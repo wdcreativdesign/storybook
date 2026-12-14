@@ -11,6 +11,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 /**
  * Bouton d'action du design system.
  *
+ * [Maquette Figma](https://www.figma.com/design/4weyQfRzmBvmup0AwFbRRT/Test-DS-x-SB-x-GH?node-id=5-54)
+ *
  * Accessibilité (RGAA 4.1.2) :
  * - élément `<button>` natif : rôle, clavier (Entrée, Espace) et focus sans code en plus (7.1, 7.3) ;
  * - `type="button"` par défaut, pour ne pas soumettre un formulaire par accident ;
