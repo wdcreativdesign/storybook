@@ -20,7 +20,7 @@ npx vitest --project=storybook
 
 | Sens | Déclencheur | Effet |
 |---|---|---|
-| Notion → GitHub | Fiche passée à **À faire** | Une issue GitHub est créée, son lien revient dans la fiche |
+| Notion → GitHub | Fiche passée à **À faire** | Une issue GitHub est créée avec ses critères RGAA (déduits automatiquement si la colonne est vide), son lien revient dans la fiche |
 | Notion → GitHub | Fiche passée à **Abandonné** | L'issue est fermée |
 | GitHub → Notion | Issue ouverte, modifiée, assignée, fermée | La fiche est créée ou mise à jour |
 | GitHub → Notion | PR avec `Closes #12` | La fiche #12 passe **En revue**, puis **Terminé** à la fusion |

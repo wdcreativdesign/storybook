@@ -10,6 +10,7 @@
 //   GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH  (fournis par Actions)
 
 import { readFileSync } from 'node:fs';
+import { checklist, criteresPour } from './rgaa.mjs';
 
 const DB_TITLE = 'Tickets Design System';
 const STATUTS = ['Nouvelle demande', 'À faire', 'En cours', 'En revue', 'Terminé', 'Abandonné'];
@@ -37,6 +38,11 @@ const github = (path, method, body) =>
 
 const text = (s) => [{ type: 'text', text: { content: String(s ?? '').slice(0, 2000) } }];
 const plain = (prop) => (prop?.rich_text ?? prop?.title ?? []).map((t) => t.plain_text).join('');
+// Critères saisis dans la fiche, ou déduits automatiquement du nom, du type et de la description.
+const criteresDe = (p) => {
+  const saisis = plain(p['Critères RGAA']).match(/\d+\.\d+/g);
+  return saisis ?? criteresPour([plain(p.Nom), p.Type?.select?.name, plain(p.Description)].join(' '));
+};
 const options = (names) => ({ options: names.map((name) => ({ name })) });
 
 // Accepte un id de page (32 caractères hexadécimaux) ou le titre exact de la page.
@@ -108,6 +114,7 @@ async function githubToNotion(dbId) {
     } else {
       props.Statut = { select: { name: statut ?? 'À faire' } };
       props.Demandeur = { rich_text: text(issue.user.login) };
+      props['Critères RGAA'] = { rich_text: text(criteresPour(`${issue.title} ${issue.body ?? ''}`).join(', ')) };
       await notion('/pages', 'POST', { parent: { database_id: dbId }, properties: props });
       console.log(`Issue #${issue.number} -> nouvelle fiche Notion`);
     }
@@ -140,23 +147,43 @@ async function notionToGithub(dbId) {
   });
   for (const page of todo.results) {
     const p = page.properties;
+    const criteres = criteresDe(p);
     const body = [
       plain(p.Description) || '_Pas de description._',
       '',
       `**Type :** ${p.Type?.select?.name ?? 'non précisé'}`,
-      `**Critères RGAA visés :** ${plain(p['Critères RGAA']) || 'à définir'}`,
       `**Demandeur :** ${plain(p.Demandeur) || 'non précisé'}`,
+      '',
+      '## Critères RGAA 4.1.2 à vérifier',
+      checklist(criteres),
       '',
       `Fiche Notion : ${page.url}`,
     ].join('\n');
     const issue = await github('/issues', 'POST', { title: plain(p.Nom) || 'Demande sans titre', body });
     await notion(`/pages/${page.id}`, 'PATCH', {
-      properties: { Issue: { number: issue.number }, 'Lien GitHub': { url: issue.html_url } },
+      properties: {
+        Issue: { number: issue.number },
+        'Lien GitHub': { url: issue.html_url },
+        'Critères RGAA': { rich_text: text(criteres.join(', ')) },
+      },
     });
-    console.log(`Notion -> issue #${issue.number} créée`);
+    console.log(`Notion -> issue #${issue.number} créée (${criteres.length} critères RGAA)`);
   }
 
-  // 2. Une fiche passée à « Abandonné » dans Notion ferme son issue.
+  // 2. Les fiches qui ont une issue mais pas de critères RGAA les reçoivent, et l'issue un commentaire.
+  const sansCriteres = await notion(`/databases/${dbId}/query`, 'POST', {
+    filter: { and: [{ property: 'Critères RGAA', rich_text: { is_empty: true } }, { property: 'Issue', number: { is_not_empty: true } }] },
+  });
+  for (const page of sansCriteres.results) {
+    const criteres = criteresDe(page.properties);
+    await notion(`/pages/${page.id}`, 'PATCH', { properties: { 'Critères RGAA': { rich_text: text(criteres.join(', ')) } } });
+    await github(`/issues/${page.properties.Issue.number}/comments`, 'POST', {
+      body: `## Critères RGAA 4.1.2 à vérifier\n${checklist(criteres)}`,
+    });
+    console.log(`Critères RGAA ajoutés à l'issue #${page.properties.Issue.number}`);
+  }
+
+  // 3. Une fiche passée à « Abandonné » dans Notion ferme son issue.
   const dropped = await notion(`/databases/${dbId}/query`, 'POST', {
     filter: { and: [{ property: 'Statut', select: { equals: 'Abandonné' } }, { property: 'Issue', number: { is_not_empty: true } }] },
   });
