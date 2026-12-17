@@ -7,6 +7,7 @@
 //   NOTION_TOKEN           secret de l'intégration Notion
 //   NOTION_PARENT_PAGE     page Notion partagée avec la connexion (son id ou son titre exact) ;
 //                          la base y est créée si besoin
+//   CLAUDE_ACTIF           « true » si Claude doit réaliser les nouveaux tickets
 //   GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_EVENT_NAME, GITHUB_EVENT_PATH  (fournis par Actions)
 
 import { readFileSync } from 'node:fs';
@@ -176,6 +177,16 @@ async function notionToGithub(dbId) {
       },
     });
     console.log(`Notion -> issue #${issue.number} créée (${criteres.length} critères RGAA)`);
+
+    // Une issue créée par GITHUB_TOKEN ne déclenche aucun workflow : on lance Claude explicitement.
+    if (process.env.CLAUDE_ACTIF === 'true') {
+      await github('/actions/workflows/claude-ticket.yml/dispatches', 'POST', {
+        ref: 'main',
+        inputs: { issue: String(issue.number) },
+      });
+      await notion(`/pages/${page.id}`, 'PATCH', { properties: { Statut: { select: { name: 'En cours' } } } });
+      console.log(`Claude lancé sur l'issue #${issue.number}`);
+    }
   }
 
   // 2. Les fiches qui ont une issue mais pas de critères RGAA les reçoivent, et l'issue un commentaire.
