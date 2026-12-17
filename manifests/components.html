@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">2 components ok</span><span class="filter-pill ok" aria-disabled="true">8 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">3 components ok</span><span class="filter-pill ok" aria-disabled="true">13 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -631,6 +631,144 @@
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
       
+<article
+  id="components-badge"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Badge">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Badge</h2>
+      <div class="badges">
+        <label for="c-0-components-badge-props" class="badge ok as-toggle">2 prop types</label>
+        
+        <label for="c-0-components-badge-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Badge/Badge.stories.tsx">components-badge · ./src/components/Badge/Badge.stories.tsx</div>
+    
+    <div class="hint">Badge de statut : indique l&#39;état d&#39;un élément (dossier, demande, paiement…).
+
+Accessibilité (RGAA 4.1.2) :
+- le statut est toujours écrit en texte, jamais donné par la couleur seule (3.1) :
+  évitez un libellé vague comme « Statut » ;
+- texte à 5,9:1 de contraste au minimum, dans toutes les variantes (3.2) ;
+- taille en rem et retour à la ligne possible : lisible à 200 % et à 320 px (10.4, 10.11) ;
+- élément non interactif : pas de focus ni d&#39;action. Pour une action, utilisez `Button`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-0-components-badge-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-components-badge-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Badge/Badge.tsx::Badge</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Statut écrit en toutes lettres, ex. « Validé » ou « Refusé ».
+ */
+children: string
+
+/**
+ * Ton visuel. Il renforce le libellé, il ne le remplace pas (RGAA 3.1).
+ */
+variant?: &quot;neutral&quot; | &quot;success&quot; | &quot;warning&quot; | &quot;error&quot; = &#39;neutral&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Badge } from './Badge';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Neutre</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Neutre = () =&gt; &lt;Badge variant=&quot;neutral&quot;&gt;Brouillon&lt;/Badge&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Succès</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Succes = () =&gt; &lt;Badge variant=&quot;success&quot;&gt;Validé&lt;/Badge&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Attention</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Attention = () =&gt; &lt;Badge variant=&quot;warning&quot;&gt;En attente&lt;/Badge&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Erreur</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Erreur = () =&gt; &lt;Badge variant=&quot;error&quot;&gt;Refusé&lt;/Badge&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Libellé long</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">RGAA 10.11 : dans un espace étroit, le libellé passe à la ligne sans déborder.</div>
+              <pre><code>const LibelleLong = () =&gt; (
+  &lt;Badge variant=&quot;warning&quot;&gt;
+    En attente de pièces justificatives complémentaires
+  &lt;/Badge&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
 <article
   id="components-button"
   class="card 
@@ -646,9 +784,9 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Button</h2>
       <div class="badges">
-        <label for="c-0-components-button-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-1-components-button-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-0-components-button-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-1-components-button-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -670,10 +808,10 @@ Accessibilité (RGAA 4.1.2) :
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-0-components-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-1-components-button-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-0-components-button-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-1-components-button-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -788,9 +926,9 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Input</h2>
       <div class="badges">
-        <label for="c-1-components-input-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-2-components-input-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-1-components-input-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-2-components-input-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -813,10 +951,10 @@ Accessibilité (RGAA 4.1.2) :
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-1-components-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-2-components-input-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-1-components-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-2-components-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     

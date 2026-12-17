@@ -1,6 +1,17 @@
 {
   "v": 1,
   "components": {
+    "components-badge": {
+      "id": "components-badge",
+      "name": "Badge",
+      "description": "Badge de statut : indique l'état d'un élément (dossier, demande, paiement…).\n\nAccessibilité (RGAA 4.1.2) :\n- le statut est toujours écrit en texte, jamais donné par la couleur seule (3.1) :\n  évitez un libellé vague comme « Statut » ;\n- texte à 5,9:1 de contraste au minimum, dans toutes les variantes (3.2) ;\n- taille en rem et retour à la ligne possible : lisible à 200 % et à 320 px (10.4, 10.11) ;\n- élément non interactif : pas de focus ni d'action. Pour une action, utilisez `Button`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-badge.json#/components/components-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-badge.json#/components/components-badge"
+      }
+    },
     "components-button": {
       "id": "components-button",
       "name": "Button",
