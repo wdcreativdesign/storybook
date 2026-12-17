@@ -50,6 +50,7 @@ const REGLES = [
   [/tooltip|infobulle|popover/i, ['10.13', '12.11']],
   [/toast|snackbar|alerte|alert|notification|chargement|loader|spinner/i, ['7.5', '13.1', '3.1']],
   [/carrousel|carousel|slider|animation/i, ['13.8', '12.11']],
+  [/badge|pastille/i, ['3.1']],
   [/image|icône|icon|illustration|avatar|logo/i, ['1.1', '1.2']],
   [/tableau|table|grille de données|data ?grid/i, ['5.6']],
   [/header|en-tête|footer|pied de page|navigation|nav\b|fil d'ariane|breadcrumb/i, ['12.6', '9.2', '6.1']],
