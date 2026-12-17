@@ -23,6 +23,28 @@
         "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
       }
     },
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "description": "Case à cocher du design system. Pour plusieurs cases liées, utilisez `CheckboxGroup`.\n\nAccessibilité (RGAA 4.1.2) :\n- `<input type=\"checkbox\">` natif : rôle, état coché et touche Espace sans code en plus (7.1, 7.3) ;\n- `<label for>` visible, à droite de la case et cliquable (11.1, 11.4) ;\n- état coché donné par une coche, pas seulement par la couleur (3.1) ;\n- aide et erreur reliées par `aria-describedby`, erreur signalée par `aria-invalid` (11.10) ;\n- « (obligatoire) » écrit dans l'étiquette quand `required` (11.10) ;\n- focus visible : contour de 3 px (10.7).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkbox.json#/components/components-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkbox.json#/components/components-checkbox"
+      }
+    },
+    "components-checkbox-checkboxgroup": {
+      "id": "components-checkbox-checkboxgroup",
+      "name": "CheckboxGroup",
+      "description": "Groupe de cases à cocher qui répondent à une même question.\n\nAccessibilité (RGAA 4.1.2) :\n- `<fieldset>` et `<legend>` natifs : le lecteur d'écran annonce la question avec les cases (11.5, 11.6) ;\n- aide et erreur reliées au groupe par `aria-describedby` (11.10) ;\n- ne mettez pas `required` sur chaque `Checkbox` : il obligerait à toutes les cocher.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkbox-checkboxgroup.json#/components/components-checkbox-checkboxgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkbox-checkboxgroup.json#/components/components-checkbox-checkboxgroup"
+      }
+    },
     "components-input": {
       "id": "components-input",
       "name": "Input",

@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">3 components ok</span><span class="filter-pill ok" aria-disabled="true">13 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">5 components ok</span><span class="filter-pill ok" aria-disabled="true">21 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">1 doc ok</a></div>
   </div>
 </header>
 <main>
@@ -912,6 +912,334 @@ import { fn } from 'storybook/test';</code></pre>
   </div>
 </article>
 <article
+  id="components-checkbox"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Checkbox">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
+      <div class="badges">
+        <label for="c-2-components-checkbox-props" class="badge ok as-toggle">4 prop types</label>
+        
+        <label for="c-2-components-checkbox-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Checkbox/Checkbox.stories.tsx">components-checkbox · ./src/components/Checkbox/Checkbox.stories.tsx</div>
+    
+    <div class="hint">Case à cocher du design system. Pour plusieurs cases liées, utilisez `CheckboxGroup`.
+
+Accessibilité (RGAA 4.1.2) :
+- `&lt;input type=&quot;checkbox&quot;&gt;` natif : rôle, état coché et touche Espace sans code en plus (7.1, 7.3) ;
+- `&lt;label for&gt;` visible, à droite de la case et cliquable (11.1, 11.4) ;
+- état coché donné par une coche, pas seulement par la couleur (3.1) ;
+- aide et erreur reliées par `aria-describedby`, erreur signalée par `aria-invalid` (11.10) ;
+- « (obligatoire) » écrit dans l&#39;étiquette quand `required` (11.10) ;
+- focus visible : contour de 3 px (10.7).</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-2-components-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-components-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Checkbox/Checkbox.tsx::Checkbox</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Message d&#39;erreur. Il doit dire comment corriger (RGAA 11.10, 11.11).
+ */
+error?: string
+
+/**
+ * Aide liée à la case par `aria-describedby`.
+ */
+hint?: string
+
+/**
+ * Identifiant de la case ; généré automatiquement si absent.
+ */
+id?: string
+
+/**
+ * Étiquette visible, affichée à droite de la case (RGAA 11.1, 11.4).
+ */
+label: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Checkbox } from './Checkbox';
+import { fn } from 'storybook/test';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Défaut</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">RGAA 7.3 : la case se coche au clic sur l&#39;étiquette et avec la touche Espace.</div>
+              <pre><code>const Defaut = () =&gt; (
+  &lt;Checkbox label=&quot;Recevoir la lettre d’information&quot; onChange={fn()} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cochée</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Cochee = () =&gt; (
+  &lt;Checkbox
+    label=&quot;Recevoir la lettre d’information&quot;
+    onChange={fn()}
+    defaultChecked
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Avec aide</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AvecAide = () =&gt; (
+  &lt;Checkbox
+    label=&quot;Recevoir la lettre d’information&quot;
+    onChange={fn()}
+    hint=&quot;Un e-mail par mois, désinscription possible à tout moment&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Erreur</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">RGAA 3.1, 11.10 : erreur en texte, annoncée avec la case.</div>
+              <pre><code>const Erreur = () =&gt; (
+  &lt;Checkbox
+    label=&quot;J’accepte les conditions générales&quot;
+    onChange={fn()}
+    required
+    error=&quot;cochez cette case pour accepter les conditions générales.&quot;
+  /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Désactivée</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Desactivee = () =&gt; (
+  &lt;Checkbox label=&quot;Recevoir la lettre d’information&quot; onChange={fn()} disabled /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Désactivée et cochée</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DesactiveeCochee = () =&gt; (
+  &lt;Checkbox
+    label=&quot;Recevoir la lettre d’information&quot;
+    onChange={fn()}
+    disabled
+    defaultChecked
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-checkbox-checkboxgroup"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="CheckboxGroup">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> CheckboxGroup</h2>
+      <div class="badges">
+        <label for="c-3-components-checkbox-checkboxgroup-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-3-components-checkbox-checkboxgroup-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/Checkbox/CheckboxGroup.stories.tsx">components-checkbox-checkboxgroup · ./src/components/Checkbox/CheckboxGroup.stories.tsx</div>
+    
+    <div class="hint">Groupe de cases à cocher qui répondent à une même question.
+
+Accessibilité (RGAA 4.1.2) :
+- `&lt;fieldset&gt;` et `&lt;legend&gt;` natifs : le lecteur d&#39;écran annonce la question avec les cases (11.5, 11.6) ;
+- aide et erreur reliées au groupe par `aria-describedby` (11.10) ;
+- ne mettez pas `required` sur chaque `Checkbox` : il obligerait à toutes les cocher.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-3-components-checkbox-checkboxgroup-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-components-checkbox-checkboxgroup-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/Checkbox/CheckboxGroup.tsx::CheckboxGroup</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Les composants `Checkbox` du groupe.
+ */
+children: ReactNode
+
+/**
+ * Message d&#39;erreur du groupe. Il doit dire comment corriger (RGAA 11.10, 11.11).
+ */
+error?: string
+
+/**
+ * Aide commune à toutes les cases.
+ */
+hint?: string
+
+/**
+ * Légende du groupe : la question à laquelle répondent les cases (RGAA 11.6, 11.7).
+ */
+legend: string
+
+/**
+ * Ajoute « (obligatoire) » à la légende. La vérification reste à faire dans le formulaire.
+ */
+required?: boolean</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Checkbox } from './Checkbox';
+import { CheckboxGroup } from './CheckboxGroup';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Défaut</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">RGAA 11.5, 11.6 : les cases sont regroupées sous une légende ; on peut en cocher plusieurs au clavier.</div>
+              <pre><code>const Defaut = () =&gt; (
+  &lt;CheckboxGroup
+    legend=&quot;Comment souhaitez-vous être contacté ?&quot;
+    hint=&quot;Plusieurs réponses possibles&quot;
+  &gt;
+    &lt;&gt;
+      &lt;Checkbox label=&quot;E-mail&quot; name=&quot;contact&quot; value=&quot;email&quot; /&gt;
+      &lt;Checkbox label=&quot;Téléphone&quot; name=&quot;contact&quot; value=&quot;telephone&quot; /&gt;
+      &lt;Checkbox label=&quot;Courrier&quot; name=&quot;contact&quot; value=&quot;courrier&quot; /&gt;
+    &lt;/&gt;
+  &lt;/CheckboxGroup&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Erreur</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">RGAA 11.10, 11.11 : l&#39;erreur est liée au groupe et dit comment corriger.</div>
+              <pre><code>const Erreur = () =&gt; (
+  &lt;CheckboxGroup
+    legend=&quot;Comment souhaitez-vous être contacté ?&quot;
+    hint=&quot;Plusieurs réponses possibles&quot;
+    required
+    error=&quot;cochez au moins un moyen de contact.&quot;
+  &gt;
+    &lt;&gt;
+      &lt;Checkbox label=&quot;E-mail&quot; name=&quot;contact&quot; value=&quot;email&quot; /&gt;
+      &lt;Checkbox label=&quot;Téléphone&quot; name=&quot;contact&quot; value=&quot;telephone&quot; /&gt;
+      &lt;Checkbox label=&quot;Courrier&quot; name=&quot;contact&quot; value=&quot;courrier&quot; /&gt;
+    &lt;/&gt;
+  &lt;/CheckboxGroup&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-input"
   class="card 
   no-error
@@ -926,9 +1254,9 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Input</h2>
       <div class="badges">
-        <label for="c-2-components-input-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-4-components-input-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-2-components-input-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-4-components-input-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -951,10 +1279,10 @@ Accessibilité (RGAA 4.1.2) :
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-2-components-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-4-components-input-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-2-components-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-4-components-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     

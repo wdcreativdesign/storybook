@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,c as n,l as r,s as i,u as a}from"./iframe-Cq8Wvw8W.js";function o(e){let t={code:`code`,h1:`h1`,h2:`h2`,li:`li`,ol:`ol`,p:`p`,strong:`strong`,...a(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(i,{title:`Bienvenue`}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{E as t,c as n,l as r,s as i,u as a}from"./iframe-C4Hhs1TX.js";function o(e){let t={code:`code`,h1:`h1`,h2:`h2`,li:`li`,ol:`ol`,p:`p`,strong:`strong`,...a(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(i,{title:`Bienvenue`}),`
 `,(0,c.jsx)(t.h1,{id:`design-system--test-ds-`,children:`Design system « Test DS »`}),`
 `,(0,c.jsx)(t.p,{children:`Ce Storybook documente les composants du design system, conçus dans Figma,
 versionnés sur GitHub et conformes au RGAA 4.1.2.`}),`
