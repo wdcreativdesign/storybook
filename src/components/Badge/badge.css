@@ -1,0 +1,33 @@
+.ds-badge {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid currentColor; /* reste visible en contraste élevé */
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-base);
+  font-size: 0.875rem; /* en rem : suit le zoom texte (RGAA 10.4) */
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere; /* pas de débordement à 320 px (RGAA 10.11) */
+}
+
+.ds-badge--neutral {
+  background: var(--color-status-neutral-bg);
+  color: var(--color-status-neutral);
+}
+
+.ds-badge--success {
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success);
+}
+
+.ds-badge--warning {
+  background: var(--color-status-warning-bg);
+  color: var(--color-status-warning);
+}
+
+.ds-badge--error {
+  background: var(--color-status-error-bg);
+  color: var(--color-status-error);
+}

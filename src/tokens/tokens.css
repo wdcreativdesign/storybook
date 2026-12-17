@@ -16,6 +16,12 @@
   --blue-700: #1d4ed8;
   --blue-900: #1e3a8a;
   --red-700: #b91c1c;
+  /* Ajoutées pour le Badge : pas encore dans les variables Figma */
+  --red-50: #fef2f2;
+  --green-50: #f0fdf4;
+  --green-800: #166534;
+  --amber-50: #fffbeb;
+  --amber-800: #92400e;
 
   /* Couleurs sémantiques */
   --color-bg-default: var(--white);
@@ -37,6 +43,16 @@
   --color-bg-disabled: var(--gray-50);
   --color-bg-error-icon: var(--red-700);
   --color-focus: var(--gray-900);
+
+  /* Statuts (Badge) : texte et bordure sur fond clair, 5,9:1 minimum */
+  --color-status-neutral: var(--gray-600);
+  --color-status-neutral-bg: var(--gray-50);
+  --color-status-success: var(--green-800);
+  --color-status-success-bg: var(--green-50);
+  --color-status-warning: var(--amber-800);
+  --color-status-warning-bg: var(--amber-50);
+  --color-status-error: var(--red-700);
+  --color-status-error-bg: var(--red-50);
 
   /* Espacements */
   --spacing-xs: 4px;
