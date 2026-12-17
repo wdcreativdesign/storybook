@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "components": {
+    "components-badge": {
+      "id": "components-badge",
+      "name": "Badge",
+      "description": "Badge de statut : indique l'état d'un élément (dossier, demande, paiement…).\n\nAccessibilité (RGAA 4.1.2) :\n- le statut est toujours écrit en texte, jamais donné par la couleur seule (3.1) :\n  évitez un libellé vague comme « Statut » ;\n- texte à 5,9:1 de contraste au minimum, dans toutes les variantes (3.2) ;\n- taille en rem et retour à la ligne possible : lisible à 200 % et à 320 px (10.4, 10.11) ;\n- élément non interactif : pas de focus ni d'action. Pour une action, utilisez `Button`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-badge.json#/components/components-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-badge.json#/components/components-badge"
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "description": "Bouton d'action du design system.\n\n[Maquette Figma](https://www.figma.com/design/4weyQfRzmBvmup0AwFbRRT/Test-DS-x-SB-x-GH?node-id=5-54)\n\nAccessibilité (RGAA 4.1.2) :\n- élément `<button>` natif : rôle, clavier (Entrée, Espace) et focus sans code en plus (7.1, 7.3) ;\n- `type=\"button\"` par défaut, pour ne pas soumettre un formulaire par accident ;\n- focus visible : contour 3 px de 17,7:1 de contraste (10.7, 3.3) ;\n- si vous ajoutez un `aria-label`, il doit contenir le libellé visible (11.9).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      }
+    },
+    "components-checkbox": {
+      "id": "components-checkbox",
+      "name": "Checkbox",
+      "description": "Case à cocher du design system. Pour plusieurs cases liées, utilisez `CheckboxGroup`.\n\nAccessibilité (RGAA 4.1.2) :\n- `<input type=\"checkbox\">` natif : rôle, état coché et touche Espace sans code en plus (7.1, 7.3) ;\n- `<label for>` visible, à droite de la case et cliquable (11.1, 11.4) ;\n- état coché donné par une coche, pas seulement par la couleur (3.1) ;\n- aide et erreur reliées par `aria-describedby`, erreur signalée par `aria-invalid` (11.10) ;\n- « (obligatoire) » écrit dans l'étiquette quand `required` (11.10) ;\n- focus visible : contour de 3 px (10.7).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkbox.json#/components/components-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkbox.json#/components/components-checkbox"
+      }
+    },
+    "components-checkbox-checkboxgroup": {
+      "id": "components-checkbox-checkboxgroup",
+      "name": "CheckboxGroup",
+      "description": "Groupe de cases à cocher qui répondent à une même question.\n\nAccessibilité (RGAA 4.1.2) :\n- `<fieldset>` et `<legend>` natifs : le lecteur d'écran annonce la question avec les cases (11.5, 11.6) ;\n- aide et erreur reliées au groupe par `aria-describedby` (11.10) ;\n- ne mettez pas `required` sur chaque `Checkbox` : il obligerait à toutes les cocher.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-checkbox-checkboxgroup.json#/components/components-checkbox-checkboxgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-checkbox-checkboxgroup.json#/components/components-checkbox-checkboxgroup"
+      }
+    },
+    "components-input": {
+      "id": "components-input",
+      "name": "Input",
+      "description": "Champ de saisie du design system.\n\n[Maquette Figma](https://www.figma.com/design/4weyQfRzmBvmup0AwFbRRT/Test-DS-x-SB-x-GH?node-id=6-31)\n\nAccessibilité (RGAA 4.1.2) :\n- `<label for>` visible et accolé au champ (11.1, 11.2, 11.4) ; un placeholder ne le remplace jamais ;\n- aide et erreur reliées par `aria-describedby`, lues par le lecteur d'écran à l'arrivée sur le champ ;\n- erreur signalée par `aria-invalid`, par le préfixe « Erreur : » et une icône, pas seulement par le rouge (3.1, 11.10) ;\n- « (obligatoire) » écrit dans l'étiquette quand `required` (11.10) ;\n- passez `autoComplete` selon la finalité du champ, ex. `name`, `email` (11.13).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-input.json#/components/components-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-input.json#/components/components-input"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

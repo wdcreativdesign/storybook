@@ -1,0 +1,181 @@
+{
+  "components": {
+    "components-checkbox-checkboxgroup": {
+      "id": "components-checkbox-checkboxgroup",
+      "path": "./src/components/Checkbox/CheckboxGroup.stories.tsx",
+      "name": "CheckboxGroup",
+      "description": "Groupe de cases à cocher qui répondent à une même question.\n\nAccessibilité (RGAA 4.1.2) :\n- `<fieldset>` et `<legend>` natifs : le lecteur d'écran annonce la question avec les cases (11.5, 11.6) ;\n- aide et erreur reliées au groupe par `aria-describedby` (11.10) ;\n- ne mettez pas `required` sur chaque `Checkbox` : il obligerait à toutes les cocher.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CheckboxGroup",
+        "exportName": "CheckboxGroup",
+        "filePath": "src/components/Checkbox/CheckboxGroup.tsx",
+        "props": {
+          "legend": {
+            "name": "legend",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Légende du groupe : la question à laquelle répondent les cases (RGAA 11.6, 11.7).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxGroupProps",
+              "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxGroupProps",
+                "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Aide commune à toutes les cases.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxGroupProps",
+              "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxGroupProps",
+                "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Message d'erreur du groupe. Il doit dire comment corriger (RGAA 11.10, 11.11).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxGroupProps",
+              "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxGroupProps",
+                "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Ajoute « (obligatoire) » à la légende. La vérification reste à faire dans le formulaire.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxGroupProps",
+              "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxGroupProps",
+                "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Les composants `Checkbox` du groupe.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxGroupProps",
+              "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxGroupProps",
+                "fileName": "src/components/Checkbox/CheckboxGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "legend": {
+          "name": "legend",
+          "description": "Légende du groupe : la question à laquelle répondent les cases (RGAA 11.6, 11.7).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "Aide commune à toutes les cases.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Message d'erreur du groupe. Il doit dire comment corriger (RGAA 11.10, 11.11).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Ajoute « (obligatoire) » à la légende. La vérification reste à faire dans le formulaire.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Les composants `Checkbox` du groupe.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}
