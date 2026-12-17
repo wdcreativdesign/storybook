@@ -1,0 +1,145 @@
+.ds-checkbox {
+  font-family: var(--font-family-base);
+}
+
+.ds-checkbox__row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.ds-checkbox__input {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.625rem 0; /* centre la case sur une ligne de 44 px */
+  border: 2px solid var(--color-border-default); /* 4,8:1 (RGAA 3.3) */
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-default);
+  cursor: pointer;
+}
+
+/* Coche dessinée : l'état ne dépend pas de la couleur seule (RGAA 3.1) */
+.ds-checkbox__input::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  background: var(--color-text-on-action);
+  clip-path: polygon(14% 47%, 4% 57%, 38% 90%, 96% 24%, 85% 14%, 37% 69%);
+  visibility: hidden;
+}
+
+.ds-checkbox__input:checked {
+  border-color: var(--color-action-primary);
+  background: var(--color-action-primary);
+}
+
+.ds-checkbox__input:checked::before {
+  visibility: visible;
+}
+
+/* RGAA 10.7 : focus toujours visible */
+.ds-checkbox__input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.ds-checkbox--error .ds-checkbox__input:not(:checked) {
+  border-color: var(--color-border-error);
+}
+
+.ds-checkbox__label {
+  flex: 1;
+  min-width: 0;
+  padding: 0.625rem 0 0.625rem var(--spacing-sm); /* ligne cliquable de 44 px */
+  color: var(--color-text-default);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere; /* RGAA 10.11 */
+  cursor: pointer;
+}
+
+.ds-checkbox__input:disabled {
+  border-color: var(--color-border-disabled);
+  background: var(--color-bg-disabled);
+  cursor: not-allowed;
+}
+
+.ds-checkbox__input:disabled::before {
+  background: var(--color-text-disabled);
+}
+
+.ds-checkbox__input:disabled + .ds-checkbox__label {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-checkbox__hint,
+.ds-checkbox-group__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Aide et erreur d'une case, alignées sur son étiquette */
+.ds-checkbox > .ds-checkbox__hint,
+.ds-checkbox > .ds-checkbox__error {
+  margin-left: calc(1.5rem + var(--spacing-sm));
+}
+
+.ds-checkbox__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  margin: 0;
+  color: var(--color-text-error);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ds-checkbox__error-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-error-icon);
+  color: var(--color-text-on-action);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.ds-checkbox-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-family-base);
+}
+
+.ds-checkbox-group__legend {
+  padding: 0;
+  color: var(--color-text-default);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Contraste élevé : case native du système, toujours lisible */
+@media (forced-colors: active) {
+  .ds-checkbox__input {
+    appearance: auto;
+  }
+  .ds-checkbox__input::before {
+    content: none;
+  }
+  .ds-checkbox__error-icon {
+    border: 1px solid CanvasText;
+  }
+}
